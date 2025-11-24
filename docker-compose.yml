@@ -1,0 +1,13 @@
+version: "3"
+
+services:
+  frontend:
+    build: .
+    user: ${FIXUID:-1000}:${FIXGID:-1000}
+    command: npm run dev
+    ports:
+      - "3000:3000"
+      - "9230:9230"
+    tty: true
+    volumes:
+      - ./frontend:/usr/app/frontend

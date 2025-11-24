@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach: Frontend (Server)",
+      "address": "localhost",
+      "port": 9230,
+      "restart": true,
+      "localRoot": "${workspaceFolder}/frontend",
+      "remoteRoot": "/usr/app/frontend",
+      "skipFiles": ["<node_internals>/**"],
+      "sourceMaps": true,
+      // this prevent errors when using docker and vscode tries to auto attach using a file which your container does not have access to
+      "autoAttachChildProcesses": false,
+      "sourceMapPathOverrides": {
+        // Base path mappings
+        "/usr/app/frontend/*": "${workspaceFolder}/frontend/*",
+        "file:///usr/app/frontend/*": "${workspaceFolder}/frontend/*",
+        // Turbopack protocol mappings
+        "turbopack:///_N_E/*": "${workspaceFolder}/frontend/*",
+        "turbopack:///./*": "${workspaceFolder}/frontend/*",
+        "turbopack:///*": "${workspaceFolder}/frontend/*",
+        // URL-encoded route segments (Turbopack encodes [segment] as %5Bsegment%5D)
+        "file:///usr/app/frontend/app/%5Blocale%5D/*": "${workspaceFolder}/frontend/app/[locale]/*"
+      },
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/frontend/**",
+        "!**/node_modules/**"
+      ]
+    }
+  ]
+}
